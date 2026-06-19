@@ -1,0 +1,64 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# تستضيف الميديا (صور المنتجات) داخل مجلد الصور الرئيسي في الموقع
+media_folder: "images/products"
+public_folder: "/images/products"
+
+locale: "ar"
+
+# عنوان الموقع المنشور (عدّل هذا الرابط بعد رفع الموقع على Netlify)
+site_url: https://your-site-name.netlify.app
+display_url: https://your-site-name.netlify.app
+logo_url: /images/products/cement.svg
+
+collections:
+
+  - name: "products"
+    label: "المنتجات"
+    label_singular: "منتج"
+    description: "إدارة قائمة المنتجات التي تظهر تلقائيًا في قسم (أحدث المنتجات) بالموقع."
+    files:
+
+      - name: "products_data"
+        label: "قائمة المنتجات المعروضة في الموقع"
+        file: "data/products.json"
+        format: "json"
+        fields:
+
+          - label: "قائمة المنتجات"
+            name: "items"
+            widget: "list"
+            label_singular: "منتج"
+            summary: "{{fields.title}} - {{fields.category}}"
+            fields:
+
+              - label: "صورة المنتج"
+                name: "image"
+                widget: "image"
+                required: true
+                hint: "يفضل رفع صورة بصيغة JPG أو PNG وبأبعاد مربعة أو شبه مربعة لأفضل ظهور في البطاقات."
+
+              - label: "عنوان المنتج"
+                name: "title"
+                widget: "string"
+                required: true
+                hint: "مثال: أنابيب PVC للصرف الصحي"
+
+              - label: "تصنيف المنتج"
+                name: "category"
+                widget: "select"
+                required: true
+                default: "مواد بناء"
+                options:
+                  - "مواد بناء"
+                  - "صناعات بلاستيكية"
+                  - "عزل وتشطيبات"
+                  - "أخرى"
+
+              - label: "وصف المنتج"
+                name: "description"
+                widget: "text"
+                required: true
+                hint: "وصف مختصر وواضح للمنتج لا يتجاوز سطرين إلى ثلاثة أسطر."
