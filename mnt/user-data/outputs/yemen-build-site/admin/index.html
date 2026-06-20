@@ -2,12 +2,171 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>لوحة تحكم إدارة المحتوى - الرواد لمواد البناء والصناعات البلاستيكية</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0A2342">
 
   <!-- مكتبة Netlify Identity للتحقق من تسجيل الدخول عبر Git Gateway -->
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Cairo', 'Tajawal', sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* تحسين الواجهة الأساسية */
+    [class*="css"] {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+
+    /* تحسين حقول الإدخال والأزرار */
+    input, textarea, select, button {
+      font-family: inherit;
+      direction: inherit;
+      text-align: inherit;
+    }
+
+    /* تحسين الشريط العلوي */
+    [class*="Header"], [class*="header"], [class*="navbar"], [class*="Navbar"] {
+      width: 100% !important;
+      overflow-x: hidden !important;
+    }
+
+    /* تحسين الألوان والحدود */
+    [class*="Button"], [class*="button"], button {
+      background-color: #0A2342 !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 6px !important;
+      padding: 10px 20px !important;
+      cursor: pointer !important;
+      font-weight: 600 !important;
+      transition: all 0.3s ease !important;
+    }
+
+    [class*="Button"]:hover, [class*="button"]:hover, button:hover {
+      background-color: #E2660C !important;
+      transform: translateY(-2px) !important;
+    }
+
+    /* تحسين الحقول */
+    [class*="Input"], [class*="input"], input, textarea {
+      border: 1px solid #D8DEE7 !important;
+      border-radius: 6px !important;
+      padding: 12px 16px !important;
+      width: 100% !important;
+      direction: rtl !important;
+      text-align: right !important;
+    }
+
+    [class*="Input"]:focus, [class*="input"]:focus, input:focus, textarea:focus {
+      border-color: #E2660C !important;
+      outline: none !important;
+      box-shadow: 0 0 0 4px rgba(226, 102, 12, 0.12) !important;
+    }
+
+    /* تحسينات الجوال */
+    @media (max-width: 768px) {
+      body {
+        font-size: 14px;
+      }
+
+      [class*="Button"], [class*="button"], button {
+        padding: 12px 16px !important;
+        font-size: 14px !important;
+        min-height: 44px !important;
+      }
+
+      [class*="Input"], [class*="input"], input, textarea {
+        padding: 14px 12px !important;
+        font-size: 16px !important;
+        min-height: 44px !important;
+      }
+
+      select {
+        min-height: 44px !important;
+        padding: 12px !important;
+      }
+
+      /* محاذاة الألوان والحجم للجوال */
+      [class*="Editor"], [class*="editor"] {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      [class*="Container"], [class*="container"] {
+        padding: 12px !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+      }
+    }
+
+    /* تحسينات شريط الحالة والشريط الجانبي */
+    [class*="Sidebar"], [class*="sidebar"] {
+      direction: rtl !important;
+    }
+
+    [class*="Menu"], [class*="menu"] {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+
+    /* تحسينات الجداول والقوائم */
+    table, [class*="Table"], [class*="table"] {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+
+    /* إصلاح اتجاه الأيقونات */
+    [class*="icon"], [class*="Icon"] {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    /* تحسينات الرسائل والتنبيهات */
+    [class*="Alert"], [class*="alert"], [class*="Message"], [class*="message"] {
+      direction: rtl !important;
+      text-align: right !important;
+      padding: 14px 16px !important;
+      border-radius: 6px !important;
+      margin: 12px 0 !important;
+    }
+
+    [class*="Alert"] + [class*="Alert"], 
+    [class*="Message"] + [class*="Message"] {
+      margin-top: 8px !important;
+    }
+
+    /* تحسينات الحقول المخفية والاختيارات */
+    [role="checkbox"], [role="radio"], input[type="checkbox"], input[type="radio"] {
+      margin-left: 8px !important;
+      margin-right: 0 !important;
+    }
+
+    /* تحسينات القوائم المنسدلة */
+    select, [class*="Select"], [class*="select"] {
+      direction: rtl !important;
+      text-align: right !important;
+      padding-right: 36px !important;
+      background-position: left 12px center !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -23,6 +182,28 @@
           });
         }
       });
+    }
+
+    // تحسينات إضافية لدعم العربية والجوال
+    document.documentElement.dir = "rtl";
+    document.documentElement.lang = "ar";
+
+    // إعادة محاولة تحسين اتجاهية الواجهة عند التحميل الكامل
+    window.addEventListener("load", function() {
+      document.querySelectorAll("*").forEach(function(el) {
+        if (getComputedStyle(el).direction !== "rtl") {
+          el.style.direction = "rtl";
+          el.style.textAlign = "right";
+        }
+      });
+    });
+
+    // تحسين viewport على الجوال
+    if (window.innerWidth < 768) {
+      document.querySelector("meta[name='viewport']").setAttribute(
+        "content", 
+        "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover"
+      );
     }
   </script>
 
