@@ -2,7 +2,15 @@
   publish = "."
   command = ""
 
+# لا تعد توجيه طلبات /admin/ أو /admin/* للصفحة الرئيسية
+# دع لوحة التحكم تعمل بشكل مستقل
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200
+
+# أعد توجيه جميع الروابط الأخرى للصفحة الرئيسية (للتطبيقات أحادية الصفحة)
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 404
+  status = 200
